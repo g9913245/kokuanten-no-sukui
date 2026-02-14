@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>月影の幻想 Light - MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header class="top-bar">
+        <div>
+          <h1>曲1：月影の幻想（Moon Reflection）</h1>
+          <p id="time-display">00:00 / 02:00</p>
+        </div>
+        <button id="pause-btn" type="button">一時停止</button>
+      </header>
+
+      <section class="stage" aria-label="背景ステージ（プレースホルダ）">
+        <div class="moon"></div>
+        <div class="turtle"></div>
+        <div class="bamboo"></div>
+      </section>
+
+      <section class="play-area">
+        <canvas id="game-canvas" width="420" height="760"></canvas>
+      </section>
+
+      <section class="status-band">
+        <div class="meter-wrap">
+          <label>ライフ</label>
+          <progress id="life-meter" max="100" value="100"></progress>
+        </div>
+        <div class="meter-wrap">
+          <label>浄化</label>
+          <progress id="purify-meter" max="100" value="50"></progress>
+        </div>
+        <div class="combo-score">
+          <p id="combo-display">COMBO 0</p>
+          <p id="score-display">SCORE 0</p>
+        </div>
+        <button id="support-btn" type="button" aria-label="石造皇子サポート x1">
+          石造皇子<br /><span id="support-count">×1</span>
+          <span id="support-ring"></span>
+        </button>
+      </section>
+    </main>
+
+    <section id="result-modal" class="result hidden" aria-live="polite">
+      <div class="result-card">
+        <h2>リザルト</h2>
+        <p id="result-score"></p>
+        <p id="result-combo"></p>
+        <p id="result-purify-rank"></p>
+        <p id="result-hidden-stats"></p>
+        <button id="retry-btn" type="button">もう一度</button>
+      </div>
+    </section>
+
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>
